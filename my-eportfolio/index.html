@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Brothers? | An Expatriate ePortfolio: Seoul to Hawassa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coffee:#3b2416;--coffee-2:#5a3a26;--cream:#fbf6ee;--paper:#fffdf8;--injera:#efe3cc;
+  --ink:#2a211b;--muted:#6f6258;--line:#e4d8c6;
+  --eth-green:#078930;--eth-gold:#f2c500;--eth-red:#da121a;--kr-blue:#0047a0;--kr-red:#cd2e3a;
+  --jihoon:#0047a0;--soojin:#c2185b;--minjun:#e67e22;--haeun:#078930;
+  --radius:18px;--shadow:0 10px 30px rgba(59,36,22,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;font-size:17px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2}
+a{color:var(--kr-blue)}
+button{font-family:inherit;cursor:pointer}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,var(--eth-green),var(--eth-gold),var(--eth-red))}
+nav{position:sticky;top:0;z-index:90;background:rgba(251,246,238,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:.4rem;padding:.6rem 1rem;overflow-x:auto}
+nav .brand{font-family:"Playfair Display";font-weight:800;margin-right:auto;white-space:nowrap;color:var(--coffee);text-decoration:none}
+nav a.l{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:600;padding:.35rem .75rem;border-radius:999px;transition:.2s}
+nav a.l:hover{background:var(--injera);color:var(--coffee)}
+nav a.l.active{background:var(--coffee);color:#fff}
+
+/* hero */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;color:#fff;padding:4rem 1.2rem 6rem;overflow:hidden;
+  background:radial-gradient(circle at 20% 20%,rgba(242,197,0,.18),transparent 40%),radial-gradient(circle at 80% 70%,rgba(0,71,160,.35),transparent 45%),linear-gradient(160deg,#2a170c,#3b2416 55%,#1d2a44)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:repeating-linear-gradient(90deg,var(--eth-green) 0 40px,var(--eth-gold) 40px 80px,var(--eth-red) 80px 120px,#fff 120px 128px,var(--kr-blue) 128px 168px,var(--kr-red) 168px 208px)}
+.hero .kicker{letter-spacing:.25em;text-transform:uppercase;font-size:.78rem;color:var(--eth-gold);font-weight:700}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);margin:.4rem 0}
+.hero h1 span{font-style:italic;color:var(--eth-gold)}
+.hero .sub{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:720px;margin:0 auto 1.6rem;opacity:.92}
+.flags{font-size:2.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.35rem .85rem;border-radius:999px;font-size:.82rem}
+.scroll-cue{margin-top:2.5rem;display:inline-block;color:#fff;text-decoration:none;font-size:.85rem;opacity:.85;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* layout */
+section{padding:4.5rem 1.2rem 1rem;scroll-margin-top:60px}
+.container{max-width:820px;margin:auto}
+.stage-tag{display:inline-block;font-weight:700;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--eth-green);background:#e7f4ea;padding:.3rem .8rem;border-radius:999px}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:.6rem 0 1.2rem;color:var(--coffee)}
+h3{font-size:1.35rem;margin:2.2rem 0 .6rem;color:var(--coffee-2)}
+.notice{background:#fff7db;border-left:5px solid var(--eth-gold);padding:.8rem 1rem;border-radius:10px;font-size:.92rem;margin:1.5rem 0}
+.callout{background:var(--coffee);color:#fff;padding:1.1rem 1.3rem;border-radius:14px;font-weight:500}
+
+/* figures */
+figure{margin:2.2rem 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:1rem;line-height:1.55;border-top:1px dashed var(--line);padding-top:.8rem}
+figcaption b{color:var(--ink)}
+figcaption .t{display:block;font-style:italic;color:var(--ink);margin:.15rem 0 .3rem}
+.try{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#fff;background:var(--eth-red);padding:.2rem .6rem;border-radius:6px;margin-bottom:.8rem}
+
+/* journal */
+.journal{font-family:Caveat,cursive;font-size:1.6rem;line-height:1.4;color:#2b2b6b;margin:2rem 0;padding:1rem 1.4rem;border-left:5px solid var(--kr-red);border-radius:6px;box-shadow:var(--shadow);transform:rotate(-.4deg);
+  background:repeating-linear-gradient(#fffdf3 0 37px,#d9e4f5 37px 38px)}
+.journal .who{display:block;font-family:Inter;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:2rem 0}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center;border-top:5px solid var(--c);transition:.25s}
+.person:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.person .photo{display:block;width:96px;height:96px;margin:0 auto .7rem;
+  border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:4px solid var(--c);background:var(--injera);box-shadow:var(--shadow)}
+.cast-credit{font-size:.75rem;color:var(--muted);text-align:center;margin-top:-1.2rem;margin-bottom:2rem}
+.person b{display:block}
+.person small{color:var(--muted);line-height:1.4;display:block}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem;text-align:left;vertical-align:top}
+th{background:var(--injera)}
+details summary{cursor:pointer;font-weight:600;color:var(--coffee-2);margin-top:1rem}
+
+/* tabs + meters */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.tab{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;font-weight:600;transition:.2s}
+.tab.on{background:var(--c);border-color:var(--c);color:#fff}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pp-box{background:var(--cream);border-radius:12px;padding:.8rem 1rem}
+.pp-box h4{margin:0 0 .3rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.meter{margin:.7rem 0}
+.meter .lab{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600}
+.bar{height:12px;background:#eee3d2;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.pred{margin-top:1rem;font-weight:600;color:var(--coffee)}
+
+/* hofstede */
+.toggle{display:inline-flex;background:var(--injera);border-radius:999px;padding:4px;margin-bottom:1rem}
+.toggle button{border:0;background:none;padding:.4rem 1rem;border-radius:999px;font-weight:600;color:var(--muted)}
+.toggle button.on{background:var(--coffee);color:#fff}
+.dim{margin:1rem 0;transition:opacity .4s}
+.dim.fade{opacity:.3}
+.dim .name{font-weight:700;font-size:.9rem}
+.hb{display:flex;align-items:center;gap:.5rem;font-size:.8rem;margin:.2rem 0}
+.hb span.k{width:70px}
+.hb .track{flex:1;background:#f1e8da;border-radius:6px;height:16px;overflow:hidden}
+.hb .track i{display:block;height:100%;transition:width .8s}
+.legend{display:flex;gap:1rem;font-size:.8rem;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:.35rem;vertical-align:-1px}
+#hofMsg{font-weight:600;color:var(--coffee);min-height:3em}
+
+/* collage */
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s}
+.tile::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.15) 55%,transparent)}
+.tile b,.tile small{position:relative;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tile:hover img{transform:scale(1.06)}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.tile{aspect-ratio:4/3;border-radius:12px;display:flex;flex-direction:column;justify-content:flex-end;padding:.8rem;color:#fff;position:relative;overflow:hidden;transition:.3s}
+.tile:hover{transform:scale(1.03)}
+.tile .e{position:absolute;top:.5rem;right:.7rem;font-size:2.4rem}
+.tile b{font-size:.95rem}.tile small{opacity:.85;font-size:.72rem;line-height:1.3}
+
+/* clock */
+.clock-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;text-align:center;margin:1rem 0}
+.clock-wrap div{background:var(--cream);border-radius:12px;padding:.8rem}
+.clock-wrap .big{font-family:"Playfair Display";font-size:1.8rem;font-weight:800;color:var(--coffee)}
+.clock-wrap small{color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--eth-green)}
+#clockNote{min-height:2.6em;font-weight:600;color:var(--eth-red)}
+
+/* curves */
+#curveSvg{width:100%;height:auto}
+.ctog{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.ctog button{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:.3rem .9rem;font-weight:600;font-size:.85rem}
+.ctog button.on{background:var(--c);color:#fff}
+#tip{position:fixed;pointer-events:none;background:var(--coffee);color:#fff;font-size:.8rem;padding:.45rem .7rem;border-radius:8px;opacity:0;transition:opacity .15s;max-width:240px;z-index:200;line-height:1.4}
+
+/* continuum */
+.cont{position:relative;height:200px;margin:1rem 0 .5rem;border-radius:14px;background:linear-gradient(90deg,#f8d7d3,#fbf1d3 50%,#d6efdc)}
+.cont .end{position:absolute;bottom:.4rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.cont .av{position:absolute;transform:translateX(-50%);transition:left .6s cubic-bezier(.2,.8,.2,1);text-align:center;font-size:.72rem;font-weight:700;width:90px}
+.cont .av span{display:block;font-size:1.7rem}
+#contMonth{font-family:"Playfair Display";font-size:1.4rem;font-weight:800;color:var(--coffee)}
+#contEvent{min-height:2.8em;color:var(--coffee-2)}
+
+/* berry */
+.berry{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1.6/1;border:2px solid var(--coffee);border-radius:12px;overflow:hidden;margin:1.5rem 0 2.2rem 1.6rem}
+.q{padding:.7rem;font-weight:700;font-size:.9rem;display:flex;flex-direction:column}
+.q small{font-weight:500;color:var(--muted);font-size:.74rem;line-height:1.3}
+.q1{background:#e8eefb}.q2{background:#e2f3e7}.q3{background:#f6ece0}.q4{background:#f7e6e6}
+.q2,.q4{text-align:right}
+.berry .ax-x{position:absolute;bottom:-1.7rem;left:0;right:0;text-align:center;font-size:.75rem;color:var(--muted)}
+#berryDot{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--jihoon);border:3px solid #fff;box-shadow:0 0 0 4px rgba(0,71,160,.3);transform:translate(-50%,-50%);transition:left 1s,top 1s}
+#berryLabel{font-weight:600;color:var(--jihoon);min-height:1.6em}
+.btn{background:var(--coffee);color:#fff;border:0;border-radius:999px;padding:.5rem 1.2rem;font-weight:600}
+.leave{font-size:.82rem;background:#fde8e8;border:1px dashed var(--eth-red);border-radius:10px;padding:.5rem .8rem;margin-top:.5rem}
+
+/* flip cards & options */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.2rem 0}
+.flip{border:0;border-radius:12px;padding:.9rem;min-height:120px;text-align:left;background:#f6ece0;color:var(--ink);font-size:.9rem;line-height:1.4;transition:.35s;position:relative}
+.flip .tagl{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
+.flip .after{display:none}
+.flip.on{background:var(--eth-green);color:#fff}
+.flip.on .tagl{color:#d8f5df}
+.flip.on .before{display:none}.flip.on .after{display:block}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.2rem 0}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.8rem;text-align:left;font-size:.88rem;line-height:1.4}
+.opt b{display:block;font-size:.95rem}
+.opt .res{display:none;margin-top:.5rem;color:var(--muted)}
+.opt.on .res{display:block}
+.opt.chosen.on{border-color:var(--eth-green);background:#e7f4ea}
+
+/* timeline */
+.tl{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0 1rem}
+.tl button{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:12px;padding:.5rem .8rem;font-size:.8rem;font-weight:700;color:var(--coffee-2)}
+.tl button.on{background:var(--eth-gold);border-color:var(--eth-gold);color:var(--coffee)}
+#tlBox{background:var(--cream);border-radius:12px;padding:1rem;min-height:6em}
+#tlBox .st{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--eth-green)}
+
+/* eap cycle */
+.eap{position:relative;max-width:460px;aspect-ratio:1;margin:auto}
+.eap svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:40%;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--c);border-radius:16px;padding:.6rem;text-align:center;font-size:.8rem;line-height:1.35;text-decoration:none;color:var(--ink);transition:.25s}
+.node:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:var(--shadow)}
+.node b{display:block;color:var(--c);font-size:.9rem}
+.eap .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;font-family:Caveat;font-size:1.35rem;color:var(--coffee-2);width:35%}
+
+/* references */
+#refSearch{width:100%;padding:.7rem 1rem;border:2px solid var(--line);border-radius:12px;font-size:1rem;margin-bottom:.6rem}
+.refs{list-style:none;padding:0}
+.refs li{padding:.55rem 0 .55rem 2.2rem;text-indent:-2.2rem;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.6;word-break:break-word}
+.refs li.todo{background:#fff4c2;border-radius:6px}
+.refs li.hide{display:none}
+
+footer{background:var(--coffee);color:#e9dccb;text-align:center;padding:2.5rem 1rem;font-size:.85rem;margin-top:4rem}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:680px){
+  .pp-grid,.opts,.collage,.clock-wrap{grid-template-columns:1fr}
+  .node{width:46%;font-size:.72rem}
+  body{font-size:16px}
+}
+@media print{nav,#progress,.scroll-cue,.try{display:none}.js .reveal{opacity:1;transform:none}}
+
+/* section banners */
+figure.banner{margin:0 0 2rem;padding:0;border:0;background:none;box-shadow:none}
+figure.banner img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;
+  border-radius:var(--radius);box-shadow:var(--shadow);background:var(--injera)}
+figure.banner figcaption{margin-top:.45rem;padding-top:0;border-top:0;
+  font-size:.75rem;text-align:right;color:var(--muted)}
+@media(max-width:680px){figure.banner img{aspect-ratio:16/9}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="tip"></div>
+
+<nav aria-label="Sections">
+  <div class="inner">
+    <a class="brand" href="#top">Blood Brothers?</a>
+    <a class="l" href="#background">Background</a>
+    <a class="l" href="#eap">EAP model</a>
+    <a class="l" href="#stage1">Stage 1</a>
+    <a class="l" href="#stage2">Stage 2</a>
+    <a class="l" href="#stage3">Stage 3</a>
+    <a class="l" href="#stage4">Stage 4</a>
+    <a class="l" href="#lessons">Lessons</a>
+    <a class="l" href="#references">References</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="flags" aria-hidden="true">🇰🇷 ✈ 🇪🇹</div>
+    <div class="kicker">An expatriate ePortfolio · Global Management</div>
+    <h1>Blood <span>Brothers?</span></h1>
+    <p class="sub">A South Korean manager's expatriation to Hawassa, Ethiopia, told through Selvarajah's Expatriate Acculturation Process model.</p>
+    <div class="chips">
+      <span class="chip">Word count: <b id="wc">about 1,980</b> (excl. headings, figures, references)</span>
+      <span class="chip">4 family members · 4 stages · 18 months</span>
+   
+    </div>
+    <a class="scroll-cue" href="#background">Begin the journey ↓</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ BACKGROUND ============ -->
+<section id="background">
+<div class="container">
+  <span class="stage-tag">Background</span>
+  <h2>The posting</h2>
+
+    <figure class="banner reveal">
+    <img src="images/banner-background.jpg"
+     alt="The Posting"
+     loading="lazy">
+    <figcaption>A Korean Expatriate's Journey to Ethiopia.</figcaption>
+  </figure>
+
+  <p>This ePortfolio follows Park Ji-hoon, a South Korean manager on his first international assignment, and his family through eighteen months in Hawassa, Ethiopia. It uses Selvarajah's (2000) Expatriate Acculturation Process (EAP) model. The model describes a cyclical, four-stage process. Before departure, push and pull factors set expectations. Initial experiences then test those expectations. During gestation, the sojourner moves between frustration and contentment. Adjustment outcomes reflect the sum of all earlier experiences. Within each stage, other frameworks explain why each family member's path differs (Berry, 1997; Black et al., 1991; Haslberger et al., 2013). Two arguments run through the case. First, assumed similarity can do more harm than obvious difference (O'Grady &amp; Lane, 1996). Second, adjustment involves the whole family (Takeuchi, 2010).</p>
+
+  <div class="cast reveal" aria-label="The Park family">
+  <div class="person" style="--c:var(--jihoon)">
+    <img class="photo" src="images/jihoon.jpg" alt="Portrait of Park Ji-hoon, a Korean man in his forties in business attire" width="96" height="96">
+    <b>Park Ji-hoon, 43</b><small>General manager, Hanbit Apparel. First expatriate assignment.</small>
+  </div>
+  <div class="person" style="--c:var(--soojin)">
+    <img class="photo" src="images/soojin.jpg" alt="Portrait of Lee Soo-jin, a Korean woman around forty" width="96" height="96">
+    <b>Lee Soo-jin, 40</b><small>Hospital pharmacist on unpaid leave. Accompanying spouse.</small>
+  </div>
+  <div class="person" style="--c:var(--minjun)">
+    <img class="photo" src="images/minjun.jpg" alt="Portrait of Min-jun, a Korean teenage boy" width="96" height="96">
+    <b>Min-jun, 14</b><small>Three years from the <em>suneung</em> exam - college entrance exam.</small>
+  </div>
+  <div class="person" style="--c:var(--haeun)">
+    <img class="photo" src="images/haeun.jpg" alt="Portrait of Ha-eun, a smiling Korean girl" width="96" height="96">
+    <b>Ha-eun, 8</b><small>Curious, and soon fluent in Amharic greetings.</small>
+  </div>
+</div>
+
+  <figure class="reveal">
+    <span class="try">Watch</span>
+    <svg viewBox="0 0 600 300" role="img" aria-label="Schematic route map from Seoul to Addis Ababa to Hawassa" style="width:100%;height:auto">
+      <defs><linearGradient id="sea" x1="0" x2="1"><stop offset="0" stop-color="#e9f1f7"/><stop offset="1" stop-color="#dfe9f3"/></linearGradient></defs>
+      <rect width="600" height="300" rx="14" fill="url(#sea)"/>
+      <path d="M60 120 Q110 90 170 120 Q200 170 170 230 Q120 260 90 220 Q60 180 60 120Z" fill="#e8dcc2"/>
+      <path d="M470 40 Q560 30 570 90 Q560 130 500 120 Q460 90 470 40Z" fill="#e8dcc2"/>
+      <path id="route" d="M520 75 Q330 -20 130 165 L148 235" fill="none" stroke="#da121a" stroke-width="3" stroke-dasharray="8 7"/>
+      <text font-size="22"><textPath href="#route" startOffset="0">✈<animate attributeName="startOffset" from="0%" to="92%" dur="6s" repeatCount="indefinite"/></textPath></text>
+      <circle cx="520" cy="75" r="7" fill="#0047a0"/><text x="505" y="105" font-size="14" font-weight="700" fill="#2a211b">Seoul</text>
+      <circle cx="130" cy="165" r="7" fill="#078930"/><text x="40" y="160" font-size="14" font-weight="700" fill="#2a211b">Addis Ababa</text>
+      <text x="40" y="176" font-size="11" fill="#6f6258">2,350 m altitude</text>
+      <circle cx="148" cy="235" r="7" fill="#f2c500" stroke="#3b2416"/><text x="162" y="240" font-size="14" font-weight="700" fill="#2a211b">Hawassa</text>
+      <text x="162" y="256" font-size="11" fill="#6f6258">270 km south · Hanbit plant</text>
+      <text x="300" y="285" font-size="12" fill="#6f6258" text-anchor="middle">Seoul is 6 hours ahead of Hawassa</text>
+    </svg>
+    <figcaption><b>Figure 1</b><span class="t">The Park family's route from Seoul to Hawassa</span></figcaption>
+  </figure>
+
+  <p>Ji-hoon, 43, is production director at Hanbit Apparel, a Seoul company that supplies US fashion brands from an 1,800-worker plant in Hawassa Industrial Park. The park is the flagship of Ethiopia's state-led industrialisation. The plant's business model has unravelled. Ethiopia lost duty-free access to the US under the African Growth and Opportunity Act from January 2022 (Office of the United States Trade Representative [USTR], 2022). The birr was floated in July 2024 (International Monetary Fund [IMF], 2024) and fell from about 57 to 131 per US dollar by April 2025 (Bank for International Settlements [BIS], n.d.). That raised fabric import costs and eroded workers' real wages. Across eight survey rounds from 2020 to 2022, an average of 48% of workers in foreign-owned apparel firms had left or lost their jobs, compared with 34% in Ethiopian firms (International Labour Organization [ILO] & International Finance Corporation [IFC], 2023).</p>
+
+  <p>In March 2025, headquarters (HQ) appoints Ji-hoon general manager for the company's Ethiopian plant for three years. He has three goals: restore profitability, stabilise the workforce and train an Ethiopian successor. The last goal is required because Investment Proclamation No. 1180/2020 restricts expatriate roles where qualified nationals exist (Federal Democratic Republic of Ethiopia [FDRE], 2020). The posting combines all three of Edström and Galbraith's (1977) motives for transfers: control, filling a position and developing a manager. In effect, HQ is asking a domestic technical specialist to become a global manager with a global mindset, meaning the ability to hold local and global logics together (Levy et al., 2007). His wife, Lee Soo-jin (40), a hospital pharmacist, and their children Min-jun (14) and Ha-eun (8) go with him.</p>
+</div>
+</section>
+
+<!-- ============ EAP MODEL ============ -->
+<section id="eap">
+<div class="container">
+  <span class="stage-tag">Framework</span>
+  <h2>The EAP model at a glance</h2>
+  <figure class="reveal">
+    <span class="try">Click a stage</span>
+    <div class="eap">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a3a26"/></marker></defs>
+        <circle cx="50" cy="50" r="33" fill="none" stroke="#e4d8c6" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M72 26 A33 33 0 0 1 80 60" fill="none" stroke="#5a3a26" stroke-width=".8" marker-end="url(#ar)"/>
+        <path d="M68 78 A33 33 0 0 1 32 78" fill="none" stroke="#5a3a26" stroke-width=".8" marker-end="url(#ar)"/>
+        <path d="M20 62 A33 33 0 0 1 26 28" fill="none" stroke="#5a3a26" stroke-width=".8" marker-end="url(#ar)"/>
+        <path d="M34 20 A33 33 0 0 1 64 19" fill="none" stroke="#5a3a26" stroke-width=".8" marker-end="url(#ar)"/>
+      </svg>
+      <a class="node" href="#stage1" style="left:50%;top:14%;--c:var(--kr-blue)"><b>1 · Pre-departure</b>Push and pull factors set expectation, excitement and uncertainty</a>
+      <a class="node" href="#stage2" style="left:86%;top:50%;--c:var(--eth-gold)"><b>2 · Initial experience</b>Expectations meet reality (up to about 6 months)</a>
+      <a class="node" href="#stage3" style="left:50%;top:86%;--c:var(--eth-red)"><b>3 · Gestation</b>Movement between frustration and contentment</a>
+      <a class="node" href="#stage4" style="left:14%;top:50%;--c:var(--eth-green)"><b>4 · Adjustment</b>Leave, seek comfort in own group, or persevere</a>
+      <div class="mid">Cyclical: re-entry starts a new cycle</div>
+    </div>
+    <figcaption><b>Figure 2</b><span class="t">The Expatriate Acculturation Process (EAP) model</span>Note. Adapted from Selvarajah (2000). Each stage links to the matching section of this ePortfolio.</figcaption>
+  </figure>
+</div>
+</section>
+
+<!-- ============ STAGE 1 ============ -->
+<section id="stage1">
+<div class="container">
+  <span class="stage-tag">Stage 1</span>
+  <h2>Pre-departure preparation</h2>
+
+    <figure class="banner reveal">
+    <img src="images/banner-stage1.jpg"
+         alt="Departures hall at Incheon International Airport"
+         loading="lazy">
+    <figcaption>Departures hall at Incheon International Airport.</figcaption>
+  </figure>
+
+  <p>In the EAP model, push and pull factors from the home and host countries set each person's levels of expectation, excitement and uncertainty (Selvarajah, 2000). The Parks start from four very different positions.</p>
+
+  <figure class="reveal">
+    <span class="try">Pick a family member</span>
+    <div class="tabs" id="ppTabs">
+      <button class="tab on" data-p="jihoon" style="--c:var(--jihoon)">Ji-hoon</button>
+      <button class="tab" data-p="soojin" style="--c:var(--soojin)">Soo-jin</button>
+      <button class="tab" data-p="minjun" style="--c:var(--minjun)">Min-jun</button>
+      <button class="tab" data-p="haeun" style="--c:var(--haeun)">Ha-eun</button>
+    </div>
+    <div class="pp-grid">
+      <div class="pp-box"><h4>Push (home)</h4><div id="ppPush"></div></div>
+      <div class="pp-box"><h4>Pull (host)</h4><div id="ppPull"></div></div>
+    </div>
+    <div class="meter"><div class="lab"><span>Expectation</span><span id="mExpT"></span></div><div class="bar"><i id="mExp"></i></div></div>
+    <div class="meter"><div class="lab"><span>Excitement</span><span id="mExcT"></span></div><div class="bar"><i id="mExc"></i></div></div>
+    <div class="meter"><div class="lab"><span>Uncertainty</span><span id="mUncT"></span></div><div class="bar"><i id="mUnc"></i></div></div>
+    <div class="pred" id="ppPred"></div>
+    <details><summary>View as table</summary>
+      <table>
+        <tr><th>Person</th><th>Push (home)</th><th>Pull (host)</th><th>Expectation</th><th>Excitement</th><th>Uncertainty</th></tr>
+        <tr><td>Ji-hoon</td><td>Refusing a posting shows disloyalty</td><td>Promotion; "blood brother" story</td><td>High, unrealistic</td><td>High</td><td>Low (false confidence)</td></tr>
+        <tr><td>Soo-jin</td><td>None</td><td>None; loses her career</td><td>Low</td><td>Low</td><td>High</td></tr>
+        <tr><td>Min-jun</td><td>None; <em>suneung</em> exam pulls him home</td><td>None</td><td>Negative</td><td>Low</td><td>High</td></tr>
+        <tr><td>Ha-eun</td><td>None</td><td>Novelty, animals</td><td>Vague</td><td>High</td><td>Low</td></tr>
+      </table>
+    </details>
+    <figcaption><b>Figure 3</b><span class="t">Push–pull analysis at departure</span>Note. Analysis based on Selvarajah (2000).</figcaption>
+  </figure>
+
+  <h3>The manager</h3>
+  <p>Ji-hoon's pushes and pulls are about his career. In a seniority-based Korean firm, turning down an overseas posting shows disloyalty, while success promises promotion. The story of the Ethiopian Kagnew Battalion helping South Korea during the Korean War inflates his expectations. This unit of Haile Selassie's Imperial Bodyguard fought 253 battles in the Korean War and lost 122 soldiers (Yonhap News Agency, 2026), and his director promises him a "family" welcome. Met-expectations theory predicts that inaccurate expectations like these lead to disappointment (Caligiuri et al., 2001).</p>
+
+  <p>His uncertainty is low, but for the wrong reasons. He was chosen for his technical results, the selection pattern Tung (1981) linked to failed assignments. He is conscientious but low in openness, a trait that predicts expatriate performance (Caligiuri, 2000). His training was a two-day logistics briefing with no language component. Black and Mendenhall (1990) argue that training rigour should match cultural novelty. HQ judged novelty to be low. Its briefing slide, built from older textbook scores, showed two hierarchical, collectivist cultures: power distance of 60 for Korea and 70 for Ethiopia, and individualism of 18 and 20 (Hofstede et al., 2010). The Culture Factor Group's revised data tell a different story. Korea now scores 58 on individualism and Ethiopia 7, a 51-point gap and the largest between the two countries. HQ also overlooked gaps in uncertainty avoidance (85 vs 55) and achievement motivation (39 vs 65) (The Culture Factor Group, n.d.). This is the psychic distance paradox: assumed similarity hides real difference (O'Grady & Lane, 1996). That one country's score can move this far also supports McSweeney's (2002) critique of national averages. Ethiopia's scores are estimates that hide the differences between more than 80 ethnic groups. In cultural intelligence terms, Ji-hoon has high motivational CQ but low cognitive and metacognitive CQ (Ang et al., 2007): he wants to adapt but does not know how.</p>
+
+  <figure class="reveal">
+    <span class="try">Toggle the view</span><br>
+    <div class="toggle"><button class="on" data-mode="saw">What HQ saw</button><button data-mode="missed">What HQ missed</button></div>
+    <div class="legend"><span style="--c:var(--kr-blue)">South Korea</span><span style="--c:var(--eth-green)">Ethiopia</span></div>
+    <div id="hof"></div>
+    <p id="hofMsg"></p>
+    <figcaption><b>Figure 4</b><span class="t">Hofstede cultural dimension scores: South Korea and Ethiopia</span>Note. Data from The Culture Factor Group (2026).</figcaption>
+  </figure>
+
+  <h3>The family</h3>
+  <blockquote class="journal"><span class="who">Journal, February 2025:</span> "Soo-jin asked, 'Did you say yes before asking me?' I had."</blockquote>
+
+  <p>A spouse's willingness strongly shapes how relocation turns out (Brett &amp; Stroh, 1995), yet Soo-jin was neither consulted nor trained. She has no pull factors. Her pharmacy licence is not recognised and her dependent visa bars paid work. Min-jun is pulled home by the <em>suneung</em>, Korea's university entrance exam. Hawassa has no Korean-curriculum school, so he must combine an international school with online cram classes (<em>hagwon</em>). Only Ha-eun is excited. These starting conditions predict different journeys. Ji-hoon's inflated expectations risk sharp disillusionment, while Soo-jin and Min-jun start out already leaning towards frustration.</p>
+</div>
+</section>
+
+<!-- ============ STAGE 2 ============ -->
+<section id="stage2">
+<div class="container">
+  <span class="stage-tag">Stage 2</span>
+  <h2>Initial experience</h2>
+
+  <p>Stage 2 is formed by first contact with food, housing, people, services and climate, and usually lasts up to six months (Selvarajah, 2000). Each person's experience is their Stage 1 expectations meeting reality.</p>
+
+  <figure class="reveal">
+  <div class="collage">
+    <div class="tile" style="background:linear-gradient(160deg,#6b3f22,#2a170c)">
+      <img src="images/coffee.jpg" alt="Ethiopian coffee ceremony with a clay jebena pot and small cups" loading="lazy">
+      <b>Coffee ceremony</b><small>Jebena pot, three rounds: abol, tona, baraka</small>
+    </div>
+    <div class="tile" style="background:linear-gradient(160deg,#3d8fb5,#1d4f6b)">
+      <img src="images/lake-hawassa.jpg" alt="Lake Hawassa shoreline with acacia trees" loading="lazy">
+      <b>Lake Hawassa</b><small>Acacias, monkeys, Sunday walks</small>
+    </div>
+    <div class="tile" style="background:linear-gradient(160deg,#c9a46a,#7a5a2e)">
+      <img src="images/injera.jpg" alt="Injera topped with colourful vegetable fasting dishes" loading="lazy">
+      <b>Injera</b><small>Fasting dishes on Wednesdays and Fridays</small>
+    </div>
+  </div>
+  <figcaption><b>Figure 5</b><span class="t">First impressions of Hawassa</span></figcaption>
+</figure>
+
+  <h3>Ji-hoon</h3>
+  <p>At an embassy reception in Addis Ababa, an elderly veteran grips his hand and says "Korea, <em>gobez</em>!" ("well done"). His expectations seem confirmed. Hawassa, 270 km south, looks gentle, with its lake, acacias and <em>bajaj</em> tuk-tuks. On his first morning, HR manager Tigist Alemu hosts a three-round coffee ceremony (<em>abol, tona, baraka</em>) that lasts almost an hour. He keeps checking his watch.</p>
+
+  <blockquote class="journal"><span class="who">Journal, March 2025:</span> "I told our driver, Abebe, 'seven o'clock.' He came at one in the afternoon. That's seven o'clock Ethiopian time, counted from dawn. On the factory floor nobody has heard of Kagnew. I'm just the new Korean boss."</blockquote>
+
+  <figure class="reveal">
+    <span class="try">Drag the slider</span>
+    <label for="clock" style="font-weight:600">Hour in Hawassa (24-hour clock)</label>
+    <input type="range" id="clock" min="0" max="23" value="7">
+    <div class="clock-wrap">
+      <div><small>Hawassa (international)</small><div class="big" id="cGreg">07:00</div></div>
+      <div><small>Ethiopian time</small><div class="big" id="cEth">1</div><small id="cEthNote"></small></div>
+      <div><small>Seoul (+6 h)</small><div class="big" id="cSeoul">13:00</div></div>
+    </div>
+    <p id="clockNote"></p>
+    <figcaption><b>Figure 6</b><span class="t">Three clocks in one family</span>Note. In Ethiopian timekeeping the 12-hour count starts at dawn (about 6:00 a.m.), so 7:00 a.m. is "1 o'clock".</figcaption>
+  </figure>
+
+  <p>The national memory he expected means little to young workers from rural Sidama. Because his expectations were high, the gap is large. His honeymoon ends within weeks in culture shock, the anxiety of losing familiar cues (Oberg, 1960).</p>
+
+  <h3>The family</h3>
+  <p>Soo-jin's low expectations are confirmed. She shops without Amharic, prices shift weekly with the birr, and people call her "China!" in the street. Her confidence wears down. Managing a housekeeper and a guard leaves her feeling like "a manager of a house, not a pharmacist." Min-jun's <em>hagwon</em> runs on Seoul time, six hours ahead, after a full school day, and power cuts keep interrupting it. He withdraws into online games with friends in Seoul. Ha-eun had vague expectations and little to be disappointed by. Within weeks she is learning Amharic greetings from the guard's children.</p>
+
+  <p>Searle and Ward (1990) separate psychological adjustment (wellbeing) from sociocultural adjustment (practical skills). Ha-eun leads on both. Ji-hoon copes at work but is under psychological strain. Soo-jin's psychological adjustment is the lowest from the first day. Her path fits Ward et al.'s (1998) finding that difficulty peaks on entry better than it fits the U-curve (Lysgaard, 1955). The EAP model explains why: it assumes no universal honeymoon, because Stage 2 depends on Stage 1.</p>
+
+  <figure class="reveal">
+    <span class="try">Toggle lines · hover the dots</span>
+    <div class="ctog" id="ctog">
+      <button class="on" data-k="jihoon" style="--c:var(--jihoon)">Ji-hoon</button>
+      <button class="on" data-k="soojin" style="--c:var(--soojin)">Soo-jin</button>
+      <button class="on" data-k="minjun" style="--c:var(--minjun)">Min-jun</button>
+      <button class="on" data-k="haeun" style="--c:var(--haeun)">Ha-eun</button>
+      <button class="on" data-k="ucurve" style="--c:#999">Textbook U-curve</button>
+    </div>
+    <svg id="curveSvg" viewBox="0 0 640 310" role="img" aria-label="Line chart of each family member's adjustment over 18 months, compared with the textbook U-curve"></svg>
+    <figcaption><b>Figure 7</b><span class="t">Four adjustment paths compared with the textbook U-curve</span>Note. U-curve shape after Lysgaard (1955). The dashed orange line is Min-jun's new re-entry cycle in Seoul.</figcaption>
+  </figure>
+</div>
+</section>
+
+<!-- ============ STAGE 3 ============ -->
+<section id="stage3">
+<div class="container">
+  <span class="stage-tag">Stage 3</span>
+  <h2>Gestation</h2>
+
+  <figure class="banner reveal">
+    <img src="images/banner-stage3.jpg"
+         alt="Handshake"
+         loading="lazy">
+    <figcaption>Is Ethiopia really what Ji-hoon thought it was?</figcaption>
+  </figure>
+
+  <p>During gestation, sojourners face the long-term realities of the host country. They move along a continuum between frustration and contentment as negative and positive experiences build up (Selvarajah, 2000). Ji-hoon's movement depends on whether he accepts or rejects local ideas of right and wrong.</p>
+
+  <figure class="reveal">
+    <span class="try">Slide through the months</span>
+    <div id="contMonth">March 2025</div>
+    <div id="contEvent"></div>
+    <div class="cont" id="cont">
+      <span class="end" style="left:.8rem;color:var(--eth-red)">◀ Frustration</span>
+      <span class="end" style="right:.8rem;color:var(--eth-green)">Contentment ▶</span>
+    </div>
+    <input type="range" id="contSlider" min="0" max="18" value="0" aria-label="Month of assignment">
+    <figcaption><b>Figure 8</b><span class="t">The frustration–contentment continuum, March 2025 to September 2026</span>Note. Continuum adapted from Selvarajah (2000).</figcaption>
+  </figure>
+
+  <h3>Rejection: towards frustration</h3>
+  <p>Korean <em>ppalli-ppalli</em> ("hurry-hurry") culture is strongly monochronic. Hawassa balances schedules against relationships, closer to Hall's (1983) polychronic time. Ethiopia's 13-month calendar also closes the plant for Meskel and Timkat during peak shipping weeks. Ji-hoon reads absences as "indiscipline" and fines lateness. Each fine produces resistance rather than compliance, so each one pushes him further towards frustration.</p>
+
+  <p>His Korean-style team dinner (<em>hoesik</em>) also fails. In Sidama Zone, 84% of residents are Protestant (Central Statistical Agency [CSA], 2008), and many of them abstain from alcohol, as do Muslim staff. Orthodox supervisors fast on Wednesdays and Fridays. Half the team declines, and he concludes they "lack commitment".</p>
+
+  <p>Communication breaks down too. He reads supervisors' <em>awo</em> ("yes") through <em>nunchi</em>, the Korean skill of sensing unspoken meaning, but he is decoding Ethiopian politeness with a Korean key. Host nationals share information only with expatriates they see as part of their in-group (Toh &amp; DeNisi, 2007). His pay, many times theirs, signals unfairness (Toh &amp; DeNisi, 2003), and eating lunch only with the Korean technicians reinforces the divide. Meanwhile, Seoul's weekly cost demands squeeze him from above.</p>
+
+  <h3>Acceptance: towards contentment</h3>
+  <p>Wages force him to rethink. HQ calls the market wage fair. Yet Blattman and Dercon (2018) found that Ethiopian factory jobs gave no income advantage over informal work and added health risks. Donaldson (1996) distinguishes "moral free space", where local norms can legitimately differ, from core values that apply everywhere. Ji-hoon gradually places holidays, coffee ceremonies and indirect speech in moral free space. Machine safety and refusing informal customs payments stay non-negotiable.</p>
+
+  <p>Small gains follow. The defect rate falls from 9% to 6%. One day a supervisor warns him about a fabric shortage before it happens. This is his first evidence that the problem is the relationship, not the workers. Even so, in Haslberger et al.'s (2013) terms, his behaviour and thinking adjust faster than his feelings. His general, work and interaction adjustment also move at different speeds (Black et al., 1991).</p>
+
+  <h3>The family</h3>
+  <p>Soo-jin stays near the frustration end because nothing pulls her towards contentment. Loss of identity and thin social networks drive spouse maladjustment (Shaffer &amp; Harrison, 2001), and spouse adjustment predicts whether the expatriate intends to stay (Black &amp; Stephens, 1989). Min-jun slides as his grades fall, and he tells his father he "ruined my future". Even Ha-eun drifts as the tension reaches her, and she cries for her grandmother at bedtime. This spread of strain between family members is the negative side of the work–family interface (Lazarova et al., 2010).</p>
+
+  <p class="callout">In October 2025, after fines are deducted from wages, 300 workers walk out. This is the point where Ji-hoon's accumulated frustration outweighs his commitment to doing things the Korean way.</p>
+</div>
+</section>
+
+<!-- ============ STAGE 4 ============ -->
+<section id="stage4">
+<div class="container">
+  <span class="stage-tag">Stage 4</span>
+  <h2>Adjustment</h2>
+
+  <figure class="banner reveal">
+    <img src="images/banner-stage4.jpg"
+         alt="Acculturation"
+         loading="lazy">
+    <figcaption>To Stay or Not To Stay?</figcaption>
+  </figure>
+
+  <p>In Stage 4, the sum of earlier experiences determines the outcome. Selvarajah (2000) identifies three broad responses: leave, seek comfort among people from one's own culture, or persevere in understanding and coping with the new culture. The second and third correspond to Berry's (1997) separation and integration.</p>
+
+  <figure class="reveal">
+    <span class="try">Play the journey</span><br>
+    <button class="btn" id="berryPlay">▶ Play Ji-hoon's journey</button>
+    <p id="berryLabel"></p>
+    <div class="berry" id="berry">
+      <div class="q q1"><span>Separation</span><small>= "seek comfort in own group"</small></div>
+      <div class="q q2"><span>Integration</span><small>= "persevere in understanding and coping"</small></div>
+      <div class="q q3" style="justify-content:flex-end"><span>Marginalisation</span></div>
+      <div class="q q4" style="justify-content:flex-end"><span>Assimilation</span></div>
+      <div id="berryDot" style="left:25%;top:22%"></div>
+      <div class="ax-x">Engagement with Ethiopian culture: low → high</div>
+    </div>
+    <div class="leave">🚪 <b>Leave (early recall):</b> blocked by a Stage 1 push factor. Early recall would mark him as a failure in an up-or-out promotion system.</div>
+    <figcaption><b>Figure 9</b><span class="t">Ji-hoon's acculturation path on Berry's grid</span>Note. Vertical axis: maintenance of Korean culture (top = high). Grid from Berry (1997), mapped onto Selvarajah's (2000) three responses.</figcaption>
+  </figure>
+
+  <h3>How Ji-hoon chooses</h3>
+  <p>Each option is filtered through his earlier stages. Leaving is blocked by a Stage 1 push factor: early recall would mark him as a failure in an up-or-out promotion system. Separation, managing through the Korean technicians, is what produced the walkout. Integration is the only option consistent with his strong motivational CQ and with the small Stage 3 successes that showed him relationships work.</p>
+
+  <blockquote class="journal"><span class="who">Journal, October 2025:</span> "Tigist said, 'They don't hate rules. They hate rules from someone who never asked them anything.'"</blockquote>
+
+  <p>He asks Tigist to be his cultural mentor, which gives him the host-national socialising agent he lacked (Toh &amp; DeNisi, 2007). Together they make five changes (tap each card to see before and after):</p>
+
+  <div class="flips reveal">
+    <button class="flip"><span class="tagl before">Before</span><span class="before">Gregorian production plan; holidays treated as absences</span><span class="tagl after">After</span><span class="after count">production plans follow the Ethiopian calendar</span></button>
+    <button class="flip"><span class="tagl before">Before</span><span class="before">Canteen ignores fasting days</span><span class="tagl after">After</span><span class="after count">the canteen serves fasting meals</span></button>
+    <button class="flip"><span class="tagl before">Before</span><span class="before">Hoesik with soju</span><span class="tagl after">After</span><span class="after count">coffee ceremonies replace hoesik</span></button>
+    <button class="flip"><span class="tagl before">Before</span><span class="before">Fines deducted for lateness</span><span class="tagl after">After</span><span class="after count">fines become attendance bonuses and a transport allowance</span></button>
+    <button class="flip"><span class="tagl before">Before</span><span class="before">No visible career path</span><span class="tagl after">After</span><span class="after count">a skills ladder gives workers visible promotion paths</span></button>
+  </div>
+
+  <p>He wins HQ's approval by showing that replacing a trained machinist costs more than the wage rise. Perceived organisational support improves adjustment and, through it, performance (Kraimer et al., 2001). Ji-hoon has to negotiate that support rather than simply receive it.</p>
+
+  <h3>How the family chooses</h3>
+  <aside class="opts reveal" aria-label="The family's three options">
+    <button class="opt"><b>1 · Everyone stays</b>Tap to see the cost<span class="res">Min-jun's <em>suneung</em> prospects suffer.</span></button>
+    <button class="opt"><b>2 · Everyone returns</b>Tap to see the cost<span class="res">The assignment ends, and Ji-hoon is marked as a failed expatriate.</span></button>
+    <button class="opt chosen"><b>3 · Partial goose family</b>Tap to see the outcome<span class="res">✓ Chosen. Min-jun returns in February 2026; Soo-jin and Ha-eun stay.</span></button>
+  </aside>
+
+  <p>In December 2025 the family meets, with the children included. If everyone stays, Min-jun's prospects suffer. If everyone leaves, the assignment ends. The third option is a partial "goose family" (<em>gireogi gajok</em>), in which family members live apart for a child's education (Lee &amp; Koo, 2006). Min-jun returns to Seoul in February 2026. That outcome was predictable from Stage 1: he had no pull factors, a strong pull from home and no say in the move. Soo-jin and Ha-eun stay.</p>
+
+  <p>Soo-jin's recovery begins only when she gains her first pull factor: unpaid volunteering with a KOICA-supported maternal-health project, within her visa conditions. It restores her professional identity (Shaffer &amp; Harrison, 2001). Ha-eun, who built up the least frustration, becomes the family's cultural bridge.</p>
+
+  <h3>Consequences</h3>
+  <p>By mid-2026, turnover has fallen by about a third and the plant's losses have narrowed. Ji-hoon's work and interaction adjustment improve, consistent with the finding that relational skills and time in the country drive adjustment (Bhaskar-Shrinivas et al., 2005). He approaches, but has not yet reached, Selvarajah's (2000) definition of success: "a balance between their own lifestyle and that of the host environment and are happy to be in the host environment" (p. 2113). His feelings still lag behind his behaviour. Tigist becomes deputy general manager and is due to succeed him in 2028, which meets the localisation goal. There are costs too: Ha-eun misses her brother, and video calls with Min-jun are strained.</p>
+
+  <p>Because the EAP model is cyclical, the story does not end here. Min-jun's return is the pre-departure stage of a new re-entry cycle, and Ji-hoon's 2028 repatriation will begin another. A Seoul colleague jokes that Ji-hoon has "gone Ethiopian", which hints at a difficult initial experience at home, since firms often undervalue international experience (Kraimer et al., 2009).</p>
+</div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons">
+<div class="container">
+  <span class="stage-tag">Lessons</span>
+  <h2>What could have changed the journey</h2>
+
+  <figure class="banner reveal">
+    <img src="images/banner-lesson.jpg"
+         alt="Reflection"
+         loading="lazy">
+    <figcaption></figcaption>
+  </figure>
+
+  <figure class="reveal">
+    <span class="try">Click a date</span>
+    <div class="tl" id="tl"></div>
+    <div id="tlBox"></div>
+    <figcaption><b>Figure 10</b><span class="t">Timeline of the Park family's assignment, 2025–2028</span></figcaption>
+  </figure>
+
+  <p>Seen through the EAP model, the Parks' difficulties started early and were solved late. Figure 11 traces each problem back to the stage where it began.</p>
+
+  <figure class="reveal">
+    <table>
+      <tr><th>Stage</th><th>Cause</th><th>Earlier intervention</th><th>Source</th></tr>
+      <tr><td>1</td><td>Unrealistic expectations; spouse excluded</td><td>Realistic preview; family-inclusive training</td><td>Caligiuri et al. (2001); Black &amp; Mendenhall (1990)</td></tr>
+      <tr><td>2</td><td>No host-national guide</td><td>Assign a mentor on arrival</td><td>Toh &amp; DeNisi (2007)</td></tr>
+      <tr><td>3</td><td>HQ pressure; spouse's identity loss</td><td>Organisational and spouse support</td><td>Kraimer et al. (2001); Shaffer &amp; Harrison (2001)</td></tr>
+    </table>
+    <figcaption><b>Figure 11</b><span class="t">Problems traced back to their EAP stage</span></figcaption>
+  </figure>
+
+  <p>The case also extends the model. EAP describes a single sojourner, but here four family members moved through it at different speeds and in different directions, which supports a family-level view (Takeuchi, 2010). Finally, assumed similarity in Hofstede scores, history and hierarchy did more harm than the differences did.</p>
+</div>
+</section>
+
+<!-- ============ REFERENCES ============ -->
+<section id="references">
+<div class="container">
+  <span class="stage-tag">APA 7</span>
+    <h2>References</h2>
+  <input type="search" id="refSearch" placeholder="Search by author, year or keyword…" aria-label="Search references">
+  <p id="refCount" style="font-size:.85rem;color:var(--muted)"></p>
+  <ul class="refs" id="refList">
+    <li>Ang, S., Van Dyne, L., Koh, C., Ng, K. Y., Templer, K. J., Tay, C., &amp; Chandrasekar, N. A. (2007). Cultural intelligence: Its measurement and effects on cultural judgment and decision making, cultural adaptation and task performance. <i>Management and Organization Review, 3</i>(3), 335–371. https://doi.org/10.1111/j.1740-8784.2007.00082.x</li>
+    <li>Bank for International Settlements. (n.d.). <i>Exchange rates against USD: Ethiopia – Ethiopian birr, monthly average</i> [Data set]. Retrieved December 7, 2026, from https://data.bis.org/topics/XRU/BIS,WS_XRU,1.0/M.ET.ETB.A</li>
+    <li>Berry, J. W. (1997). Immigration, acculturation, and adaptation. <i>Applied Psychology, 46</i>(1), 5–34. https://doi.org/10.1111/j.1464-0597.1997.tb01087.x</li>
+    <li>Bhaskar-Shrinivas, P., Harrison, D. A., Shaffer, M. A., &amp; Luk, D. M. (2005). Input-based and time-based models of international adjustment: Meta-analytic evidence and theoretical extensions. <i>Academy of Management Journal, 48</i>(2), 257–281. https://doi.org/10.5465/amj.2005.16928400</li>
+    <li>Black, J. S., &amp; Mendenhall, M. (1990). Cross-cultural training effectiveness: A review and a theoretical framework for future research. <i>Academy of Management Review, 15</i>(1), 113–136. https://doi.org/10.5465/amr.1990.11591834</li>
+    <li>Black, J. S., Mendenhall, M., &amp; Oddou, G. (1991). Toward a comprehensive model of international adjustment: An integration of multiple theoretical perspectives. <i>Academy of Management Review, 16</i>(2), 291–317. https://doi.org/10.5465/amr.1991.4278938</li>
+    <li>Black, J. S., &amp; Stephens, G. K. (1989). The influence of the spouse on American expatriate adjustment and intent to stay in Pacific Rim overseas assignments. <i>Journal of Management, 15</i>(4), 529–544. https://doi.org/10.1177/014920638901500403</li>
+    <li>Blattman, C., &amp; Dercon, S. (2018). The impacts of industrial and factory jobs on workers: Experimental evidence from Ethiopia. <i>American Economic Journal: Applied Economics, 10</i>(3), 1–38. https://doi.org/10.1257/app.20170173</li>
+    <li>Brett, J. M., &amp; Stroh, L. K. (1995). Willingness to relocate internationally. <i>Human Resource Management, 34</i>(3), 405–424. https://doi.org/10.1002/hrm.3930340305</li>
+    <li>Caligiuri, P. M. (2000). The Big Five personality characteristics as predictors of expatriate's desire to terminate the assignment and supervisor-rated performance. <i>Personnel Psychology, 53</i>(1), 67–88. https://doi.org/10.1111/j.1744-6570.2000.tb00194.x</li>
+    <li>Caligiuri, P., Phillips, J., Lazarova, M., Tarique, I., &amp; Bürgi, P. (2001). The theory of met expectations applied to expatriate adjustment: The role of cross-cultural training. <i>The International Journal of Human Resource Management, 12</i>(3), 357–372. https://doi.org/10.1080/09585190121711</li>
+    <li>Central Statistical Agency. (2008). <i>Summary and statistical report of the 2007 population and housing census</i>. Federal Democratic Republic of Ethiopia Population Census Commission.</li>
+    <li>Donaldson, T. (1996). Values in tension: Ethics away from home. <i>Harvard Business Review, 74</i>(5), 48–62.</li>
+    <li>Edström, A., &amp; Galbraith, J. R. (1977). Transfer of managers as a coordination and control strategy in multinational organizations. <i>Administrative Science Quarterly, 22</i>(2), 248–263. https://doi.org/10.2307/2391959</li>
+    <li>Federal Democratic Republic of Ethiopia. (2020). <i>Investment Proclamation No. 1180/2020</i>. Federal Negarit Gazette.</li>
+    <li>Hall, E. T. (1983). <i>The dance of life: The other dimension of time</i>. Anchor Press/Doubleday.</li>
+    <li>Haslberger, A., Brewster, C., &amp; Hippler, T. (2013). The dimensions of expatriate adjustment. <i>Human Resource Management, 52</i>(3), 333–351. https://doi.org/10.1002/hrm.21531</li>
+    <li>International Labour Organization &amp; International Finance Corporation. (2023). <i>ONE ILO Ethiopia: Results from worker phone surveys in foreign and Ethiopian apparel firms</i> [Policy brief]. International Labour Office. https://www.ilo.org/publications/one-ilo-ethiopia-results-worker-phone-surveys-foreign-and-ethiopian-apparel</li>
+    <li>International Monetary Fund. (2024, July 29). <i>IMF Executive Board approves four-year US$3.4 billion Extended Credit Facility arrangement for Ethiopia</i> (Press Release No. 24/291). https://www.imf.org/en/news/articles/2024/07/29/pr24291-ethiopia-imf-exec-board-approves-4yr-us3b-ecf-arr</li>
+    <li>Kraimer, M. L., Shaffer, M. A., &amp; Bolino, M. C. (2009). The influence of expatriate and repatriate experiences on career advancement and repatriate retention. <i>Human Resource Management, 48</i>(1), 27–47. https://doi.org/10.1002/hrm.20265</li>
+    <li>Kraimer, M. L., Wayne, S. J., &amp; Jaworski, R. A. (2001). Sources of support and expatriate performance: The mediating role of expatriate adjustment. <i>Personnel Psychology, 54</i>(1), 71–99. https://doi.org/10.1111/j.1744-6570.2001.tb00086.x</li>
+    <li>Lazarova, M., Westman, M., &amp; Shaffer, M. A. (2010). Elucidating the positive side of the work–family interface on international assignments: A model of expatriate work and family performance. <i>Academy of Management Review, 35</i>(1), 93–117. https://doi.org/10.5465/amr.35.1.zok93</li>
+    <li>Lee, Y.-J., &amp; Koo, H. (2006). "Wild geese fathers" and a globalised family strategy for education in Korea. <i>International Development Planning Review, 28</i>(4), 533–553. https://doi.org/10.3828/idpr.28.4.6</li>
+    <li>Levy, O., Beechler, S., Taylor, S., &amp; Boyacigiller, N. A. (2007). What we talk about when we talk about "global mindset": Managerial cognition in multinational corporations. <i>Journal of International Business Studies, 38</i>(2), 231–258. https://doi.org/10.1057/palgrave.jibs.8400265</li>
+    <li>Lysgaard, S. (1955). Adjustment in a foreign society: Norwegian Fulbright grantees visiting the United States. <i>International Social Science Bulletin, 7</i>, 45–51.</li>
+    <li>McSweeney, B. (2002). Hofstede's model of national cultural differences and their consequences: A triumph of faith – a failure of analysis. <i>Human Relations, 55</i>(1), 89–118. https://doi.org/10.1177/0018726702551004</li>
+    <li>Oberg, K. (1960). Cultural shock: Adjustment to new cultural environments. <i>Practical Anthropology, 7</i>(4), 177–182. https://doi.org/10.1177/009182966000700405</li>
+    <li>Office of the United States Trade Representative. (2022, January 1). <i>U.S. terminates AGOA trade preference program for Ethiopia, Mali and Guinea</i> [Press release]. https://www.ustr.gov/about-us/policy-offices/press-office/press-releases/2022/january/us-terminates-agoa-trade-preference-program-ethiopia-mali-and-guinea</li>
+    <li>O'Grady, S., &amp; Lane, H. W. (1996). The psychic distance paradox. <i>Journal of International Business Studies, 27</i>(2), 309–333. https://doi.org/10.1057/palgrave.jibs.8490137</li>
+    <li>Searle, W., &amp; Ward, C. (1990). The prediction of psychological and sociocultural adjustment during cross-cultural transitions. <i>International Journal of Intercultural Relations, 14</i>(4), 449–464. https://doi.org/10.1016/0147-1767(90)90030-Z</li>
+    <li>Selvarajah, C. T. (2000). The mechanics of expatriation: The development of an expatriate acculturation process model. In S. B. Dahiya (Ed.), <i>The current state of business disciplines</i> (Vol. 5, pp. 2101–2120). Spellbound Publications.</li>
+    <li>Shaffer, M. A., &amp; Harrison, D. A. (2001). Forgotten partners of international assignments: Development and test of a model of spouse adjustment. <i>Journal of Applied Psychology, 86</i>(2), 238–254. https://doi.org/10.1037/0021-9010.86.2.238</li>
+    <li>Takeuchi, R. (2010). A critical review of expatriate adjustment research through a multiple stakeholder view: Progress, emerging trends, and prospects. <i>Journal of Management, 36</i>(4), 1040–1064. https://doi.org/10.1177/0149206309349308</li>
+    <li>The Culture Factor Group. (n.d.). <i>Country comparison tool: Ethiopia and South Korea</i>. Retrieved December 7, 2026, from https://www.theculturefactor.com/country-comparison-tool</li>   
+    <li>Toh, S. M., &amp; DeNisi, A. S. (2003). Host country national reactions to expatriate pay policies: A model and implications. <i>Academy of Management Review, 28</i>(4), 606–621. https://doi.org/10.5465/amr.2003.10899387</li>
+    <li>Toh, S. M., &amp; DeNisi, A. S. (2007). Host country nationals as socializing agents: A social identity approach. <i>Journal of Organizational Behavior, 28</i>(3), 281–301. https://doi.org/10.1002/job.421</li>
+    <li>Tung, R. L. (1981). Selection and training of personnel for overseas assignments. <i>Columbia Journal of World Business, 16</i>(1), 68–78.</li>
+    <li>Ward, C., Okura, Y., Kennedy, A., &amp; Kojima, T. (1998). The U-curve on trial: A longitudinal study of psychological and sociocultural adjustment during cross-cultural transition. <i>International Journal of Intercultural Relations, 22</i>(3), 277–291. https://doi.org/10.1016/S0147-1767(98)00008-X</li>
+    <li>Yonhap News Agency. (2026, November 11). <i>Memorial wall set up in Ethiopia for fallen elite troops of Korean War</i>. https://en.yna.co.kr/view/AEN20261111003300315</li>
+  </ul>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>Blood Brothers?</b> · Expatriate case study ePortfolio · INB30025 · Nguyen Bao Khanh Vu</p>
+  <p>Word count (body text): <b id="wc2"></b> · <a href="#top" style="color:var(--eth-gold)">Back to top ↑</a></p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $ = id => document.getElementById(id);
+
+/* ---------- reading progress + active nav ---------- */
+const links = [...document.querySelectorAll('nav a.l')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  $('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  let cur = -1;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- reveal on scroll ---------- */
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+
+/* ---------- word count (body text only) ---------- */
+(function(){
+  const els = [...document.querySelectorAll('main section p, main section blockquote.journal, main section .flip .after.count')]
+    .filter(el => !el.closest('figure') && !el.closest('#references'));
+  let n = 0;
+  els.forEach(el => n += (el.textContent.trim().match(/\S+/g) || []).length);
+  $('wc').textContent = n.toLocaleString() + ' words';
+  $('wc2').textContent = n.toLocaleString();
+})();
+
+/* ---------- Figure 3: push-pull profiles ---------- */
+const PP = {
+  jihoon:{c:'var(--jihoon)',push:['Refusing a posting shows disloyalty in a seniority-based firm'],pull:['Promotion to director','The "blood brother" Kagnew story'],
+    exp:[90,'High, unrealistic'],exc:[85,'High'],unc:[20,'Low (false confidence)'],
+    pred:'Prediction: inflated expectations set up sharp disillusionment in Stage 2.'},
+  soojin:{c:'var(--soojin)',push:['None'],pull:['None. She loses her career, licence and income'],
+    exp:[20,'Low'],exc:[15,'Low'],unc:[85,'High'],
+    pred:'Prediction: she enters Stage 2 already leaning towards frustration.'},
+  minjun:{c:'var(--minjun)',push:['None. The <em>suneung</em> pulls him home'],pull:['None'],
+    exp:[5,'Negative'],exc:[15,'Low'],unc:[80,'High'],
+    pred:'Prediction: a strong pull from home and no say in the move point towards return.'},
+  haeun:{c:'var(--haeun)',push:['None'],pull:['Novelty','Animals and the lake'],
+    exp:[45,'Vague'],exc:[90,'High'],unc:[20,'Low'],
+    pred:'Prediction: little gap between expectation and reality, so she is likely to adapt fastest.'}
+};
+function showPP(k){
+  const d = PP[k];
+  $('ppPush').innerHTML = d.push.map(x => '<div>• ' + x + '</div>').join('');
+  $('ppPull').innerHTML = d.pull.map(x => '<div>• ' + x + '</div>').join('');
+  [['mExp','exp'],['mExc','exc'],['mUnc','unc']].forEach(([id, key]) => {
+    $(id).style.background = d.c; $(id).style.width = d[key][0] + '%'; $(id + 'T').textContent = d[key][1];
+  });
+  $('ppPred').textContent = d.pred;
+  document.querySelectorAll('#ppTabs .tab').forEach(t => t.classList.toggle('on', t.dataset.p === k));
+}
+document.querySelectorAll('#ppTabs .tab').forEach(t => t.onclick = () => showPP(t.dataset.p));
+showPP('jihoon');
+
+/* ---------- Figure 4: Hofstede ---------- */
+const HOF = [
+  {n:'Power distance', k:60, e:70, g:'saw'},
+  {n:'Individualism', k:58, e:7, ko:18, eo:20, g:'both'},
+  {n:'Motivation towards achievement and success (formerly masculinity)', k:39, e:65, g:'missed'},
+  {n:'Uncertainty avoidance', k:85, e:55, g:'missed'}
+];
+$('hof').innerHTML = HOF.map((d, i) => `
+  <div class="dim" data-g="${d.g}">
+    <div class="name">${d.n} <small class="gap" style="color:var(--muted);font-weight:500"></small></div>
+    <div class="hb"><span class="k">Korea <b class="kv"></b></span><div class="track"><i class="kb" style="width:0;background:var(--kr-blue)"></i></div></div>
+    <div class="hb"><span class="k">Ethiopia <b class="ev"></b></span><div class="track"><i class="eb" style="width:0;background:var(--eth-green)"></i></div></div>
+  </div>`).join('');
+
+const HOFMSG = {
+  saw:'HQ\'s briefing used older scores: power distance 60 vs 70, individualism 18 vs 20. "Similar enough," so training was cut (Black & Mendenhall, 1990).',
+  missed:'Revised data put individualism at 58 vs 7, now the largest gap of all, plus 26 points on achievement motivation and 30 on uncertainty avoidance. This is the psychic distance paradox (O\'Grady & Lane, 1996).'
+};
+
+function hofMode(m){
+  document.querySelectorAll('#hof .dim').forEach((el, i) => {
+    const d = HOF[i];
+    const old = m === 'saw' && d.ko != null;
+    const k = old ? d.ko : d.k, e = old ? d.eo : d.e;
+    el.querySelector('.kv').textContent = k;
+    el.querySelector('.ev').textContent = e;
+    el.querySelector('.kb').style.width = k + '%';
+    el.querySelector('.eb').style.width = e + '%';
+    el.querySelector('.gap').textContent = '(gap: ' + Math.abs(k - e) + (d.ko != null ? (old ? ', older scores' : ', revised scores') : '') + ')';
+    el.classList.toggle('fade', d.g !== m && d.g !== 'both');
+  });
+  document.querySelectorAll('.toggle button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $('hofMsg').textContent = HOFMSG[m];
+}
+document.querySelectorAll('.toggle button').forEach(b => b.onclick = () => hofMode(b.dataset.mode));
+setTimeout(() => hofMode('saw'), 300);
+
+
+/* ---------- Figure 6: three clocks ---------- */
+const pad = n => String(n).padStart(2, '0');
+function clockUpd(){
+  const h = +$('clock').value;
+  const eth = ((h - 6 + 24) % 12) || 12;
+  const seoul = (h + 6) % 24;
+  $('cGreg').textContent = pad(h) + ':00';
+  $('cEth').textContent = eth + " o'clock";
+  $('cEthNote').textContent = (h >= 6 && h < 18) ? 'daytime count, from dawn' : 'night-time count, from dusk';
+  $('cSeoul').textContent = pad(seoul) + ':00' + (h + 6 >= 24 ? ' (+1 day)' : '');
+  let note = '';
+  if (h === 7) note = 'Ji-hoon says "seven", but in Ethiopian time it is only 1 o\'clock.';
+  else if (h === 13) note = 'Abebe arrives at "seven o\'clock", six hours after Ji-hoon expected him.';
+  else if (h >= 14 && h <= 17) note = 'Min-jun\'s evening hagwon in Seoul is running now, straight after a full school day.';
+  else if (h >= 0 && h <= 4) note = 'Seoul is already at work. HQ\'s cost emails arrive while Ji-hoon sleeps.';
+  else if (h >= 8 && h <= 12) note = 'Plant shift in progress. Supervisors and Korean technicians may be using different clocks.';
+  $('clockNote').textContent = note;
+}
+$('clock').oninput = clockUpd; clockUpd();
+
+/* ---------- shared data: months + adjustment values (illustrative) ---------- */
+const MONTHS = Array.from({length:19}, (_, i) => {
+  const d = new Date(2025, 2 + i, 1);
+  return d.toLocaleString('en-GB', {month:'short'}) + ' ' + d.getFullYear();
+});
+const SERIES = {
+  ucurve:{name:'Textbook U-curve',c:'#999',dash:'6 5',start:0,d:[80,85,70,55,45,40,42,48,55,62,68,72,75,78,80,82,83,84,85]},
+  jihoon:{name:'Ji-hoon',c:'#0047a0',start:0,d:[85,72,60,52,46,42,38,30,38,46,52,57,61,64,67,70,72,74,75]},
+  soojin:{name:'Soo-jin',c:'#c2185b',start:0,d:[30,25,22,20,18,18,17,16,16,17,20,30,40,48,55,60,63,65,67]},
+  minjun:{name:'Min-jun',c:'#e67e22',start:0,d:[25,22,20,18,16,15,13,12,11,10,10]},
+  minjunRe:{name:'Min-jun (re-entry, Seoul)',c:'#e67e22',dash:'4 4',start:11,d:[40,50,55,58,60,62,62,63],group:'minjun'},
+  haeun:{name:'Ha-eun',c:'#078930',start:0,d:[70,75,80,82,83,80,76,72,68,66,64,62,66,70,74,78,80,82,83]}
+};
+const NOTES = {
+  'jihoon-0':'Embassy reception: "Korea, gobez!"','jihoon-1':'Clock mix-up; nobody has heard of Kagnew',
+  'jihoon-7':'Walkout of 300 workers; Tigist becomes his mentor','jihoon-15':'Turnover down by about a third',
+  'soojin-3':'Called "China!" in the street','soojin-10':'Starts KOICA volunteering: her first pull factor',
+  'minjun-6':'Grades falling: "you ruined my future"','minjunRe-11':'Back in Seoul: a new EAP cycle begins',
+  'haeun-1':'Learning Amharic greetings','haeun-8':'Cries for her grandmother; senses tension','haeun-11':'Misses her brother',
+  'ucurve-1':'Honeymoon (Lysgaard, 1955)','ucurve-5':'Culture shock trough'
+};
+
+/* ---------- Figure 7: adjustment curves ---------- */
+(function(){
+  const svg = $('curveSvg'), NS = 'http://www.w3.org/2000/svg', tip = $('tip');
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const X = m => 50 + m * (570 / 18), Y = v => 20 + (100 - v) * 2.4;
+  [0, 50, 100].forEach(v => {
+    svg.appendChild(mk('line', {x1:50, x2:620, y1:Y(v), y2:Y(v), stroke:'#e4d8c6'}));
+    const t = mk('text', {x:42, y:Y(v) + 4, 'font-size':11, 'text-anchor':'end', fill:'#6f6258'}); t.textContent = v; svg.appendChild(t);
+  });
+  for (let m = 0; m <= 18; m += 3){
+    const t = mk('text', {x:X(m), y:282, 'font-size':11, 'text-anchor':'middle', fill:'#6f6258'}); t.textContent = MONTHS[m]; svg.appendChild(t);
+  }
+  const yl = mk('text', {x:14, y:140, 'font-size':11, fill:'#6f6258', transform:'rotate(-90 14 140)', 'text-anchor':'middle'});
+  yl.textContent = 'Adjustment (illustrative)'; svg.appendChild(yl);
+  const wl = mk('line', {x1:X(7), x2:X(7), y1:20, y2:260, stroke:'#da121a', 'stroke-dasharray':'3 3'}); svg.appendChild(wl);
+  const wt = mk('text', {x:X(7) + 4, y:32, 'font-size':10, fill:'#da121a'}); wt.textContent = 'Walkout'; svg.appendChild(wt);
+
+  for (const key in SERIES){
+    const s = SERIES[key];
+    const g = mk('g', {'data-k':s.group || key});
+    const pts = s.d.map((v, i) => [X(s.start + i), Y(v)]);
+    g.appendChild(mk('path', {d:'M' + pts.map(p => p.join(',')).join('L'), fill:'none', stroke:s.c, 'stroke-width':3,
+      'stroke-dasharray':s.dash || '', 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+    s.d.forEach((v, i) => {
+      const m = s.start + i, note = NOTES[key + '-' + m];
+      const c = mk('circle', {cx:X(m), cy:Y(v), r:note ? 6 : 3.5, fill:note ? '#fff' : s.c, stroke:s.c, 'stroke-width':2.5, style:'cursor:pointer'});
+      c.addEventListener('mousemove', e => {
+        tip.innerHTML = '<b>' + s.name + '</b> · ' + MONTHS[m] + '<br>Level: ' + v + (note ? '<br>' + note : '');
+        tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; tip.style.opacity = 1;
+      });
+      c.addEventListener('mouseleave', () => tip.style.opacity = 0);
+      g.appendChild(c);
+    });
+    svg.appendChild(g);
+  }
+  document.querySelectorAll('#ctog button').forEach(b => b.onclick = () => {
+    b.classList.toggle('on');
+    svg.querySelectorAll('g[data-k="' + b.dataset.k + '"]').forEach(g => g.style.display = b.classList.contains('on') ? '' : 'none');
+  });
+})();
+
+/* ---------- Figure 8: continuum ---------- */
+const EVENTS = {
+  0:'Arrival. Embassy reception in Addis; first coffee ceremony in Hawassa.',
+  1:'Clock mix-up with Abebe. Nobody on the floor knows Kagnew.',
+  2:'Fines for lateness introduced. Half the team declines hoesik.',
+  3:'Soo-jin is called "China!" in the street. Power cuts hit Min-jun\'s hagwon.',
+  4:'HQ demands weekly cost reports.',
+  5:'Defect rate falls from 9% to 6%.',
+  6:'A supervisor warns of a fabric shortage early: the first sign of trust.',
+  7:'Walkout of 300 workers. Ji-hoon asks Tigist to be his cultural mentor.',
+  8:'The five plant changes roll out.',
+  9:'Family meeting: the goose-family decision.',
+  10:'Soo-jin begins KOICA volunteering.',
+  11:'Min-jun returns to Seoul; his re-entry cycle begins.',
+  15:'Mid-2026: turnover down by about a third; losses narrowing.',
+  18:'Enkutatash (Ethiopian New Year): eighteen months in.'
+};
+const PEOPLE = [
+  {k:'jihoon',e:'👨‍💼',n:'Ji-hoon',c:'var(--jihoon)'},
+  {k:'soojin',e:'👩‍⚕️',n:'Soo-jin',c:'var(--soojin)'},
+  {k:'minjun',e:'🧑‍🎓',n:'Min-jun',c:'var(--minjun)'},
+  {k:'haeun',e:'👧',n:'Ha-eun',c:'var(--haeun)'}
+];
+PEOPLE.forEach((p, i) => {
+  const d = document.createElement('div');
+  d.className = 'av'; d.id = 'av-' + p.k; d.style.top = (8 + i * 42) + 'px'; d.style.color = p.c;
+  d.innerHTML = '<span>' + p.e + '</span><em class="nm">' + p.n + '</em>';
+  $('cont').appendChild(d);
+});
+function valAt(k, m){
+  if (k === 'minjun' && m > 10) return SERIES.minjunRe.d[m - 11];
+  return SERIES[k].d[m];
+}
+function contUpd(){
+  const m = +$('contSlider').value;
+  $('contMonth').textContent = MONTHS[m] + ' · month ' + m;
+  $('contEvent').textContent = EVENTS[m] || 'The everyday weight of experience keeps accumulating.';
+  PEOPLE.forEach(p => {
+    const el = $('av-' + p.k);
+    el.style.left = (6 + valAt(p.k, m) * 0.88) + '%';
+    el.querySelector('.nm').textContent = (p.k === 'minjun' && m > 10) ? 'Min-jun (in Seoul)' : p.n;
+  });
+}
+$('contSlider').oninput = contUpd; contUpd();
+
+/* ---------- Figure 9: Berry grid ---------- */
+const BERRY = [
+  {x:25, y:25, t:'Mar–Sep 2025: Separation. Managing through the Korean technicians.'},
+  {x:32, y:40, t:'Oct 2025: The walkout. Separation has failed.'},
+  {x:55, y:30, t:'Oct–Dec 2025: Tigist as mentor; the five plant changes.'},
+  {x:75, y:24, t:'2026: Integration. Korean identity kept, high engagement with Ethiopia.'}
+];
+let berryTimer = [];
+function berryPlay(){
+  berryTimer.forEach(clearTimeout); berryTimer = [];
+  BERRY.forEach((s, i) => berryTimer.push(setTimeout(() => {
+    $('berryDot').style.left = s.x + '%'; $('berryDot').style.top = s.y + '%'; $('berryLabel').textContent = s.t;
+  }, i * 1500)));
+}
+$('berryPlay').onclick = berryPlay;
+$('berryLabel').textContent = BERRY[0].t;
+
+/* ---------- flip cards + options ---------- */
+document.querySelectorAll('.flip, .opt').forEach(b => b.onclick = () => b.classList.toggle('on'));
+
+/* ---------- Figure 10: timeline ---------- */
+const TL = [
+  {d:'Jan 2025',s:'Stage 1 · Pre-departure',t:'Posting offered. Director Kim promises a "family" welcome from the Kagnew veterans\' homeland.'},
+  {d:'Feb 2025',s:'Stage 1 · Pre-departure',t:'"Did you say yes before asking me?" Soo-jin is neither consulted nor trained. Two-day logistics briefing only.'},
+  {d:'Mar 2025',s:'Stage 2 · Initial experience',t:'Arrival. "Korea, gobez!" at the embassy, then a slow coffee ceremony and the clock mix-up in Hawassa.'},
+  {d:'May 2025',s:'Stage 3 · Gestation',t:'Fines for lateness; hoesik half-attended. Soo-jin isolated; Min-jun\'s hagwon disrupted by power cuts.'},
+  {d:'Aug 2025',s:'Stage 3 · Gestation',t:'Defects down from 9% to 6%. A supervisor flags a fabric shortage early: the first evidence of trust.'},
+  {d:'Oct 2025',s:'Stage 3 → 4',t:'Walkout of 300 workers. Ji-hoon asks Tigist to be his cultural mentor.'},
+  {d:'Dec 2025',s:'Stage 4 · Adjustment',t:'Family meeting with the children included: they choose a partial goose family.'},
+  {d:'Feb 2026',s:'Stage 4 · New cycle',t:'Min-jun returns to Seoul. His re-entry is the pre-departure stage of a new EAP cycle.'},
+  {d:'Mid 2026',s:'Stage 4 · Adjustment',t:'Turnover down by about a third; losses narrowing. Soo-jin recovering through volunteering.'},
+  {d:'2028',s:'New cycle · Repatriation',t:'Tigist due to succeed Ji-hoon. His repatriation to a Seoul that jokes he has "gone Ethiopian" begins another cycle.'}
+];
+$('tl').innerHTML = TL.map((e, i) => '<button data-i="' + i + '">' + e.d + '</button>').join('');
+function tlShow(i){
+  $('tlBox').innerHTML = '<div class="st">' + TL[i].s + '</div><b>' + TL[i].d + '</b><p style="margin:.3rem 0 0">' + TL[i].t + '</p>';
+  document.querySelectorAll('#tl button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+}
+document.querySelectorAll('#tl button').forEach(b => b.onclick = () => tlShow(+b.dataset.i));
+tlShow(0);
+
+/* ---------- reference search ---------- */
+const refs = [...document.querySelectorAll('#refList li')];
+function refUpd(){
+  const q = $('refSearch').value.trim().toLowerCase();
+  let shown = 0;
+  refs.forEach(li => { const hit = !q || li.textContent.toLowerCase().includes(q); li.classList.toggle('hide', !hit); if (hit) shown++; });
+  $('refCount').textContent = 'Showing ' + shown + ' of ' + refs.length + ' references · ' + document.querySelectorAll('#refList li.todo').length + ' still need checking';
+}
+$('refSearch').oninput = refUpd; refUpd();
+</script>
+</body>
+</html>
